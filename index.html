@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaIngenieros - Tratamiento de Agua Industrial y Residencial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Roboto', sans-serif; }
+    .hero-bg { 
+      background: linear-gradient(rgba(0, 82, 165, 0.88), rgba(0, 82, 165, 0.88)), 
+                  url('https://picsum.photos/id/1015/2000/1200') center/cover; 
+    }
+    .product-card { transition: all 0.3s; }
+    .product-card:hover { transform: translateY(-10px); box-shadow: 0 25px 30px -10px rgb(0 0 0 / 0.15); }
+    .logo-text { font-weight: 900; letter-spacing: -2px; }
+    
+    /* Modal styles */
+    .modal {
+      animation: modalFade 0.3s ease forwards;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">AI</div>
+        <div>
+          <span class="text-2xl font-bold text-gray-800 logo-text">AquaIngenieros</span>
+        </div>
+      </div>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#" class="hover:text-teal-600 transition-colors">Inicio</a>
+        <a href="#" class="hover:text-teal-600 transition-colors">Nosotros</a>
+        <a href="#" class="hover:text-teal-600 transition-colors">Productos</a>
+        <a href="#" class="hover:text-teal-600 transition-colors">Proyectos</a>
+        <a href="#" class="hover:text-teal-600 transition-colors">Marcas</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <div class="relative hidden md:block">
+          <input type="text" placeholder="Buscar equipos..." 
+                 class="bg-gray-100 border border-gray-300 rounded-full pl-10 py-2.5 w-80 focus:outline-none focus:border-teal-600 text-sm">
+          <i class="fas fa-search absolute left-4 top-3 text-gray-400"></i>
+        </div>
+        <button onclick="openContactModal()" 
+                class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors">
+          <i class="fas fa-headset"></i>
+          <span>Contacto</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SLIDER -->
+  <section class="relative h-[620px] overflow-hidden">
+    <div id="slider" class="relative h-full">
+
+      <!-- Slide 1 -->
+      <div class="hero-bg absolute inset-0 flex items-center text-white slide">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4">Bombas Dosificadoras</h1>
+            <p class="text-xl md:text-2xl mb-8">Alta precisión y confiabilidad para procesos industriales</p>
+            <a href="#" class="inline-block bg-white text-teal-700 px-8 py-4 rounded-2xl font-semibold hover:bg-gray-100 transition-colors">Conocer más →</a>
+          </div>
+          <div class="hidden md:block text-center">
+            <img src="https://picsum.photos/id/1015/600/520" class="mx-auto rounded-3xl shadow-2xl" alt="Bombas Dosificadoras">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="absolute inset-0 flex items-center text-white slide hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4">Resinas de Alto Rendimiento</h1>
+            <p class="text-xl md:text-2xl mb-8">Ablandamiento y desmineralización de agua de máxima calidad</p>
+            <a href="#" class="inline-block bg-white text-teal-700 px-8 py-4 rounded-2xl font-semibold hover:bg-gray-100 transition-colors">Ver productos →</a>
+          </div>
+          <div class="hidden md:block text-center">
+            <img src="https://picsum.photos/id/201/600/520" class="mx-auto rounded-3xl shadow-2xl" alt="Resinas">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="absolute inset-0 flex items-center text-white slide hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4">Sistemas de Filtración</h1>
+            <p class="text-xl md:text-2xl mb-8">Cartuchos y filtros de sedimento + carbón activado</p>
+            <a href="#" class="inline-block bg-white text-teal-700 px-8 py-4 rounded-2xl font-semibold hover:bg-gray-100 transition-colors">Explorar oferta →</a>
+          </div>
+          <div class="hidden md:block text-center">
+            <img src="https://picsum.photos/id/301/600/520" class="mx-auto rounded-3xl shadow-2xl" alt="Filtros">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="absolute bottom-10 left-1/2 flex gap-3 -translate-x-1/2 z-10">
+      <button onclick="goToSlide(0)" class="dot w-4 h-4 bg-white rounded-full transition-all"></button>
+      <button onclick="goToSlide(1)" class="dot w-4 h-4 bg-white/50 rounded-full transition-all"></button>
+      <button onclick="goToSlide(2)" class="dot w-4 h-4 bg-white/50 rounded-full transition-all"></button>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-4">Nuestros <span class="text-teal-600">Equipos Destacados</span></h2>
+      <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Soluciones completas en tratamiento de agua para industria y residencias</p>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Producto 1 -->
+        <div class="product-card bg-white border border-gray-200 rounded-3xl overflow-hidden cursor-pointer" onclick="openProductModal(1)">
+          <img src="https://picsum.photos/id/1015/600/400" class="w-full h-64 object-cover" alt="Membrana">
+          <div class="p-7">
+            <h3 class="font-semibold text-xl mb-2">Membrana Ósmosis Inversa 4040</h3>
+            <p class="text-gray-600 text-sm mb-5">Alta recuperación para agua salobre y potable</p>
+            <div class="flex justify-between items-center">
+              <span class="text-3xl font-bold text-teal-600">S/ 1,290</span>
+              <button onclick="event.stopImmediatePropagation(); openProductModal(1)" 
+                      class="bg-teal-600 hover:bg-teal-700 text-white px-7 py-3 rounded-2xl text-sm font-medium transition-colors">
+                Ver detalles
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="product-card bg-white border border-gray-200 rounded-3xl overflow-hidden cursor-pointer" onclick="openProductModal(2)">
+          <img src="https://picsum.photos/id/201/600/400" class="w-full h-64 object-cover" alt="Filtro">
+          <div class="p-7">
+            <h3 class="font-semibold text-xl mb-2">Filtro Carbón Activado Granular</h3>
+            <p class="text-gray-600 text-sm mb-5">Eliminación de cloro, olores y compuestos orgánicos</p>
+            <div class="flex justify-between items-center">
+              <span class="text-3xl font-bold text-teal-600">S/ 320</span>
+              <button onclick="event.stopImmediatePropagation(); openProductModal(2)" 
+                      class="bg-teal-600 hover:bg-teal-700 text-white px-7 py-3 rounded-2xl text-sm font-medium transition-colors">
+                Ver detalles
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="product-card bg-white border border-gray-200 rounded-3xl overflow-hidden cursor-pointer" onclick="openProductModal(3)">
+          <img src="https://picsum.photos/id/301/600/400" class="w-full h-64 object-cover" alt="Ablandador">
+          <div class="p-7">
+            <h3 class="font-semibold text-xl mb-2">Ablandador Automático 30L</h3>
+            <p class="text-gray-600 text-sm mb-5">Sistema completo con válvula digital</p>
+            <div class="flex justify-between items-center">
+              <span class="text-3xl font-bold text-teal-600">S/ 2,450</span>
+              <button onclick="event.stopImmediatePropagation(); openProductModal(3)" 
+                      class="bg-teal-600 hover:bg-teal-700 text-white px-7 py-3 rounded-2xl text-sm font-medium transition-colors">
+                Ver detalles
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTÁCTANOS -->
+  <section id="contacto" class="py-20 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-4xl font-bold mb-6">Contáctanos</h2>
+          <p class="text-gray-600 mb-8">Estamos aquí para ayudarte. Completa el formulario y te responderemos a la brevedad.</p>
+          
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <i class="fas fa-phone text-teal-600 text-2xl mt-1"></i>
+              <div>
+                <p class="font-medium">Teléfono / WhatsApp</p>
+                <p class="text-gray-600">+51 987 654 321</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i class="fas fa-envelope text-teal-600 text-2xl mt-1"></i>
+              <div>
+                <p class="font-medium">Correo electrónico</p>
+                <p class="text-gray-600">info@aquaingenieros.pe</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i class="fas fa-map-marker-alt text-teal-600 text-2xl mt-1"></i>
+              <div>
+                <p class="font-medium">Ubicación</p>
+                <p class="text-gray-600">Lima, Perú</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="bg-white p-8 rounded-3xl shadow-sm">
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="col-span-2 md:col-span-1">
+                <label class="block text-sm font-medium mb-2">Nombre completo</label>
+                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-600">
+              </div>
+              <div class="col-span-2 md:col-span-1">
+                <label class="block text-sm font-medium mb-2">Empresa</label>
+                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-600">
+              </div>
+            </div>
+            
+            <div class="mt-4">
+              <label class="block text-sm font-medium mb-2">Correo electrónico</label>
+              <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-600">
+            </div>
+            
+            <div class="mt-4">
+              <label class="block text-sm font-medium mb-2">Teléfono</label>
+              <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-600">
+            </div>
+            
+            <div class="mt-4">
+              <label class="block text-sm font-medium mb-2">Mensaje</label>
+              <textarea rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-3xl focus:outline-none focus:border-teal-600 resize-y"></textarea>
+            </div>
+            
+            <button type="submit" 
+                    class="mt-6 w-full bg-teal-600 hover:bg-teal-700 text-white py-4 rounded-2xl font-semibold transition-colors">
+              Enviar mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="flex justify-center items-center gap-3 mb-6">
+        <div class="w-10 h-10 bg-teal-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">AI</div>
+        <span class="text-3xl font-bold logo-text">AquaIngenieros</span>
+      </div>
+      <p class="text-gray-400 max-w-md mx-auto">Soluciones integrales en tratamiento de agua para la industria y el hogar en todo el Perú.</p>
+      <div class="mt-8 flex flex-col md:flex-row justify-center gap-6 text-gray-300">
+        <p><i class="fas fa-phone mr-2"></i> +51 987 654 321</p>
+        <p><i class="fas fa-envelope mr-2"></i> info@aquaingenieros.pe</p>
+      </div>
+      <p class="text-gray-500 mt-10">© 2026 AquaIngenieros - Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/51987654321" target="_blank"
+     class="fixed bottom-8 right-8 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-110 z-50">
+    <i class="fab fa-whatsapp text-4xl"></i>
+  </a>
+
+  <!-- Product Modals -->
+  <!-- Modal 1 -->
+  <div id="modal1" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="modal bg-white rounded-3xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-auto">
+      <div class="p-8">
+        <div class="flex justify-between items-start mb-6">
+          <h3 class="text-3xl font-bold">Membrana Ósmosis Inversa 4040</h3>
+          <button onclick="closeModal(1)" class="text-gray-400 hover:text-gray-600 text-3xl leading-none">&times;</button>
+        </div>
+        
+        <img src="https://picsum.photos/id/1015/800/500" class="w-full rounded-2xl mb-6" alt="Membrana">
+        
+        <div class="prose text-gray-700">
+          <p class="text-lg">Membrana de ósmosis inversa de alta calidad, ideal para sistemas de tratamiento de agua salobre y potable.</p>
+          <ul class="list-disc pl-5 mt-4 space-y-2">
+            <li>Alta tasa de recuperación (hasta 80%)</li>
+            <li>Rechazo de sales superior al 99%</li>
+            <li>Capacidad: 1,200 - 1,800 GPD</li>
+            <li>Material: Poliamida compuesta</li>
+            <li>Excelente resistencia a la presión</li>
+          </ul>
+          <p class="mt-6 font-semibold text-2xl text-teal-600">Precio: S/ 1,290</p>
+        </div>
+        
+        <div class="flex gap-4 mt-8">
+          <button onclick="closeModal(1)" 
+                  class="flex-1 py-4 border border-gray-300 rounded-2xl font-medium">Cerrar</button>
+          <a href="https://wa.me/51987654321" target="_blank"
+             class="flex-1 bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl font-medium flex items-center justify-center gap-2">
+            <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+  <div id="modal2" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="modal bg-white rounded-3xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-auto">
+      <div class="p-8">
+        <div class="flex justify-between items-start mb-6">
+          <h3 class="text-3xl font-bold">Filtro Carbón Activado Granular</h3>
+          <button onclick="closeModal(2)" class="text-gray-400 hover:text-gray-600 text-3xl leading-none">&times;</button>
+        </div>
+        
+        <img src="https://picsum.photos/id/201/800/500" class="w-full rounded-2xl mb-6" alt="Filtro">
+        
+        <div class="prose text-gray-700">
+          <p class="text-lg">Filtro de carbón activado granular de alta pureza para eliminar contaminantes orgánicos, cloro y olores.</p>
+          <ul class="list-disc pl-5 mt-4 space-y-2">
+            <li>Eliminación efectiva de cloro y cloraminas</li>
+            <li>Reduce compuestos orgánicos volátiles (COV)</li>
+            <li>Mejora significativamente el sabor y olor del agua</li>
+            <li>Alta capacidad de adsorción</li>
+            <li>Fácil instalación y mantenimiento</li>
+          </ul>
+          <p class="mt-6 font-semibold text-2xl text-teal-600">Precio: S/ 320</p>
+        </div>
+        
+        <div class="flex gap-4 mt-8">
+          <button onclick="closeModal(2)" 
+                  class="flex-1 py-4 border border-gray-300 rounded-2xl font-medium">Cerrar</button>
+          <a href="https://wa.me/51987654321" target="_blank"
+             class="flex-1 bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl font-medium flex items-center justify-center gap-2">
+            <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3 -->
+  <div id="modal3" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="modal bg-white rounded-3xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-auto">
+      <div class="p-8">
+        <div class="flex justify-between items-start mb-6">
+          <h3 class="text-3xl font-bold">Ablandador Automático 30L</h3>
+          <button onclick="closeModal(3)" class="text-gray-400 hover:text-gray-600 text-3xl leading-none">&times;</button>
+        </div>
+        
+        <img src="https://picsum.photos/id/301/800/500" class="w-full rounded-2xl mb-6" alt="Ablandador">
+        
+        <div class="prose text-gray-700">
+          <p class="text-lg">Sistema de ablandamiento automático con válvula digital de última generación y capacidad de 30 litros de resina.</p>
+          <ul class="list-disc pl-5 mt-4 space-y-2">
+            <li>Control digital programable</li>
+            <li>Regeneración automática por volumen o tiempo</li>
+            <li>Alta eficiencia en consumo de sal</li>
+            <li>Capacidad para hasta 8 personas</li>
+            <li>Incluye resina de alta calidad y válvula</li>
+          </ul>
+          <p class="mt-6 font-semibold text-2xl text-teal-600">Precio: S/ 2,450</p>
+        </div>
+        
+        <div class="flex gap-4 mt-8">
+          <button onclick="closeModal(3)" 
+                  class="flex-1 py-4 border border-gray-300 rounded-2xl font-medium">Cerrar</button>
+          <a href="https://wa.me/51987654321" target="_blank"
+             class="flex-1 bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl font-medium flex items-center justify-center gap-2">
+            <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="modal bg-white rounded-3xl max-w-lg w-full mx-4">
+      <div class="p-8">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-3xl font-bold">Envíanos un mensaje</h3>
+          <button onclick="closeContactModal()" class="text-gray-400 hover:text-gray-600 text-3xl leading-none">&times;</button>
+        </div>
+        <form onsubmit="handleSubmit(event)">
+          <input type="text" placeholder="Tu nombre" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl mb-4">
+          <input type="email" placeholder="Correo electrónico" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl mb-4">
+          <input type="tel" placeholder="Teléfono" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl mb-4">
+          <textarea placeholder="¿En qué podemos ayudarte?" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-3xl mb-6"></textarea>
+          <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white py-4 rounded-2xl font-semibold">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(n) {
+      slides.forEach(slide => slide.classList.add('hidden'));
+      slides[n].classList.remove('hidden');
+      
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-white', i === n);
+        dot.classList.toggle('bg-white/50', i !== n);
+      });
+    }
+
+    function goToSlide(n) {
+      currentSlide = n;
+      showSlide(currentSlide);
+    }
+
+    // Auto slide every 5 seconds
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 5000);
+
+    // Product Modals
+    function openProductModal(id) {
+      document.getElementById(`modal${id}`).classList.remove('hidden');
+      document.getElementById(`modal${id}`).classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(`modal${id}`);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Contact Modal
+    function openContactModal() {
+      document.getElementById('contactModal').classList.remove('hidden');
+      document.getElementById('contactModal').classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("✅ ¡Mensaje enviado correctamente! Nos pondremos en contacto pronto.");
+      e.target.reset();
+      
+      // Close any open modal
+      const modals = document.querySelectorAll('.fixed.inset-0');
+      modals.forEach(modal => {
+        if (!modal.classList.contains('hidden')) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    }
+
+    // Close modals when clicking outside
+    document.addEventListener('click', function(e) {
+      const modals = document.querySelectorAll('.fixed.inset-0');
+      modals.forEach(modal => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+
+    // Keyboard escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === "Escape") {
+        const modals = document.querySelectorAll('.fixed.inset-0');
+        modals.forEach(modal => {
+          if (!modal.classList.contains('hidden')) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+      }
+    });
+
+    // Initialize
+    showSlide(0);
+  </script>
+</body>
+</html>
